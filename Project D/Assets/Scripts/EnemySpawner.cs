@@ -2,19 +2,13 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
     public Transform spawnPoint;
     public Transform[] waypoints;
     public BaseHealth baseHealth;
+    public CurrencyManager currencyManager;
+    public WaveManager waveManager;
 
-    public float spawnInterval = 3f;
-
-    void Start()
-    {
-        InvokeRepeating(nameof(SpawnEnemy), 1f, spawnInterval);
-    }
-
-    void SpawnEnemy()
+    public void SpawnEnemy(GameObject enemyPrefab)
     {
         GameObject enemy = Instantiate(
             enemyPrefab,
@@ -26,5 +20,9 @@ public class EnemySpawner : MonoBehaviour
 
         movement.baseHealth = baseHealth;
         movement.SetWaypoints(waypoints);
+
+        EnemyStats stats = enemy.GetComponent<EnemyStats>();
+        stats.currencyManager = currencyManager;
+        stats.waveManager = waveManager;
     }
 }

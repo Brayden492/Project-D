@@ -9,9 +9,12 @@ public class EnemyMovement : MonoBehaviour
 
     public BaseHealth baseHealth;
 
+    private WaveManager waveManager;
+
     private void Start()
     {
         enemyStats = GetComponent<EnemyStats>();
+        waveManager = enemyStats.waveManager;
     }
 
     public void SetWaypoints(Transform[] newWaypoints)
@@ -26,6 +29,16 @@ public class EnemyMovement : MonoBehaviour
 
         Transform target = waypoints[currentWaypoint];
 
+        Vector3 direction = target.position - transform.position;
+        direction.y = 0f;
+
+        // Rotate toward the next waypoint
+        if (direction != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        // Move toward the waypoint
         transform.position = Vector3.MoveTowards(
             transform.position,
             target.position,
@@ -39,6 +52,9 @@ public class EnemyMovement : MonoBehaviour
             if (currentWaypoint >= waypoints.Length)
             {
                 baseHealth.TakeDamage(enemyStats.baseDamage);
+
+                waveManager.EnemyRemoved();
+
                 Destroy(gameObject);
             }
         }
