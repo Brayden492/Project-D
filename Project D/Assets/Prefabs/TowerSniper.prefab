@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7906393500254068919}
   - component: {fileID: 3392303162556180203}
   - component: {fileID: -1781266060299744937}
+  - component: {fileID: 3666966392676637898}
   m_Layer: 0
   m_Name: TowerSniper
   m_TagString: Untagged
@@ -130,7 +131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a38735a73d3bdb45ad89052afc7b916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
-  attackRange: 20
+  attackRange: 30
   attackDamage: 50
   attackCooldown: 1
 --- !u!114 &-1781266060299744937
@@ -146,6 +147,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerStats
   towerCost: 400
+  levels:
+  - damage: 50
+    attackRange: 30
+    attackCooldown: 1
+    upgradeCost: 400
+  - damage: 0
+    attackRange: 0
+    attackCooldown: 0
+    upgradeCost: 0
+  - damage: 0
+    attackRange: 0
+    attackCooldown: 0
+    upgradeCost: 0
+--- !u!114 &3666966392676637898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2192746460152532003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 784a6755af05ec242b976cab1d93fe7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerRangeIndicator
+  rangeIndicatorPrefab: {fileID: 2443505152440649759, guid: 27e3fff89edd3374ba6ad45f96862d6b, type: 3}
 --- !u!1 &4389407512460578159
 GameObject:
   m_ObjectHideFlags: 0

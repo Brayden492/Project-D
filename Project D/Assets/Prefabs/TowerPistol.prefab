@@ -351,8 +351,9 @@ GameObject:
   - component: {fileID: 379375933252164253}
   - component: {fileID: 2461738127457596427}
   - component: {fileID: -6560168302528608266}
+  - component: {fileID: -4466241950348163608}
   m_Layer: 0
-  m_Name: Tower
+  m_Name: TowerPistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -483,3 +484,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerStats
   towerCost: 100
+  levels:
+  - damage: 50
+    attackRange: 20
+    attackCooldown: 1
+    upgradeCost: 0
+  - damage: 100
+    attackRange: 20
+    attackCooldown: 1
+    upgradeCost: 100
+  - damage: 100
+    attackRange: 30
+    attackCooldown: 0.1
+    upgradeCost: 150
+--- !u!114 &-4466241950348163608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6474656829664242825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 784a6755af05ec242b976cab1d93fe7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerRangeIndicator
+  rangeIndicatorPrefab: {fileID: 2443505152440649759, guid: 27e3fff89edd3374ba6ad45f96862d6b, type: 3}

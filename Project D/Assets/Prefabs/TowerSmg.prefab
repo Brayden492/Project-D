@@ -464,6 +464,7 @@ GameObject:
   - component: {fileID: 9093036430563693770}
   - component: {fileID: 3290810573908534678}
   - component: {fileID: 9074488684972603112}
+  - component: {fileID: 3761461860101281323}
   m_Layer: 0
   m_Name: TowerSmg
   m_TagString: Untagged
@@ -597,6 +598,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerStats
   towerCost: 200
+  levels:
+  - damage: 20
+    attackRange: 50
+    attackCooldown: 1
+    upgradeCost: 200
+  - damage: 0
+    attackRange: 0
+    attackCooldown: 0
+    upgradeCost: 0
+  - damage: 0
+    attackRange: 0
+    attackCooldown: 0
+    upgradeCost: 0
+--- !u!114 &3761461860101281323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7359941042517055370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 784a6755af05ec242b976cab1d93fe7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerRangeIndicator
+  rangeIndicatorPrefab: {fileID: 2443505152440649759, guid: 27e3fff89edd3374ba6ad45f96862d6b, type: 3}
 --- !u!1 &7602112091806691413
 GameObject:
   m_ObjectHideFlags: 0

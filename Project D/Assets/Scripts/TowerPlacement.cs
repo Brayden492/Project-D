@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class TowerPlacement : MonoBehaviour
 {
@@ -11,23 +12,39 @@ public class TowerPlacement : MonoBehaviour
     private GameObject previewObject;
     private Renderer[] previewRenderers;
 
+    public TowerUpgradeUI towerUpgradeUI;
+    private TowerRangeIndicator selectedRangeIndicator;
+
     void Update()
     {
-        if (!isPlacingTower)
-            return;
-
-        UpdatePreview();
-
-        // Right-click cancels placement
-        if (Input.GetMouseButtonDown(1))
+        // Ignore clicks on UI elements
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
         {
-            CancelPlacement();
+            if (!isPlacingTower)
+                return;
         }
 
-        // Left-click attempts to place the tower
-        if (Input.GetMouseButtonDown(0) && canPlaceTower)
+        if (isPlacingTower)
         {
-            PlaceTower();
+            UpdatePreview();
+
+            if (Input.GetMouseButtonDown(1))
+            {
+                CancelPlacement();
+            }
+
+            if (Input.GetMouseButtonDown(0) && canPlaceTower)
+            {
+                PlaceTower();
+            }
+
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            SelectPlacedTower();
         }
     }
 
@@ -46,6 +63,13 @@ public class TowerPlacement : MonoBehaviour
         if (towerAttack != null)
         {
             towerAttack.enabled = false;
+        }
+
+        TowerRangeIndicator rangeIndicator = previewObject.GetComponent<TowerRangeIndicator>();
+
+        if (rangeIndicator != null)
+        {
+            rangeIndicator.ShowRange();
         }
 
         Collider[] colliders = previewObject.GetComponentsInChildren<Collider>();
@@ -128,4 +152,42 @@ public class TowerPlacement : MonoBehaviour
         if (previewObject != null)
             Destroy(previewObject);
     }
+
+    void SelectPlacedTower()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            TowerStats tower = hit.collider.GetComponentInParent<TowerStats>();
+
+            if (tower != null)
+            {
+                if (selectedRangeIndicator != null)
+                    selectedRangeIndicator.HideRange();
+
+                selectedRangeIndicator =
+                    tower.GetComponent<TowerRangeIndicator>();
+
+                if (selectedRangeIndicator != null)
+                    selectedRangeIndicator.ShowRange();
+
+                towerUpgradeUI.SelectTower(tower);
+                return;
+            }
+        }
+
+        DeselectTower();
+    }
+
+    void DeselectTower()
+    {
+        if (selectedRangeIndicator != null)
+            selectedRangeIndicator.HideRange();
+
+        selectedRangeIndicator = null;
+
+        towerUpgradeUI.ClosePanel();
+    }
+
 }
