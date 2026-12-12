@@ -15,6 +15,9 @@ public class TowerPlacement : MonoBehaviour
     public TowerUpgradeUI towerUpgradeUI;
     private TowerRangeIndicator selectedRangeIndicator;
 
+    public int maxTowers = 15;
+    private int towersPlaced = 0;
+
     void Update()
     {
         // Ignore clicks on UI elements
@@ -121,6 +124,14 @@ public class TowerPlacement : MonoBehaviour
 
     void PlaceTower()
     {
+
+        if (towersPlaced >= maxTowers)
+        {
+            Debug.Log("Maximum tower limit reached!");
+            CancelPlacement();
+            return;
+        }
+
         TowerStats towerStats = towerPrefab.GetComponent<TowerStats>();
 
         if (towerStats == null)
@@ -131,11 +142,8 @@ public class TowerPlacement : MonoBehaviour
 
         if (currencyManager.SpendMoney(towerStats.towerCost))
         {
-            Instantiate(
-                towerPrefab,
-                previewObject.transform.position,
-                towerPrefab.transform.rotation
-            );
+            Instantiate(towerPrefab, previewObject.transform.position, towerPrefab.transform.rotation);
+            towersPlaced++;
 
             CancelPlacement();
         }

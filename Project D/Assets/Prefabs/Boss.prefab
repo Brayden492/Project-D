@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 783427896180051368}
   - component: {fileID: 8548853819207242017}
   m_Layer: 0
-  m_Name: MiniBoss
+  m_Name: Boss
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,9 +148,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a788944a84a5eb45a544228979cbb87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  maxHealth: 100
-  moveSpeed: 10
-  baseDamage: 10
+  maxHealth: 30000
+  moveSpeed: 1
+  baseDamage: 100
   moneyReward: 10
   currencyManager: {fileID: 0}
   waveManager: {fileID: 0}

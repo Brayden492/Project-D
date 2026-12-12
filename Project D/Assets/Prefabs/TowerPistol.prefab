@@ -468,8 +468,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a38735a73d3bdb45ad89052afc7b916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
-  attackRange: 20
-  attackDamage: 50
+  attackRange: 5
+  attackDamage: 20
   attackCooldown: 1
 --- !u!114 &-6560168302528608266
 MonoBehaviour:
@@ -485,18 +485,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerStats
   towerCost: 100
   levels:
-  - damage: 50
-    attackRange: 20
+  - damage: 20
+    attackRange: 5
     attackCooldown: 1
     upgradeCost: 0
-  - damage: 100
-    attackRange: 20
-    attackCooldown: 1
+  - damage: 30
+    attackRange: 5.5
+    attackCooldown: 0.9
     upgradeCost: 100
-  - damage: 100
-    attackRange: 30
-    attackCooldown: 0.1
-    upgradeCost: 150
+  - damage: 40
+    attackRange: 6
+    attackCooldown: 0.8
+    upgradeCost: 200
 --- !u!114 &-4466241950348163608
 MonoBehaviour:
   m_ObjectHideFlags: 0

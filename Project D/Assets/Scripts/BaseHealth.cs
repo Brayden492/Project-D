@@ -5,6 +5,8 @@ public class BaseHealth : MonoBehaviour
     public int maxHealth = 100;
     private int currentHealth;
 
+    public GameEndManager gameEndManager;
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -20,6 +22,8 @@ public class BaseHealth : MonoBehaviour
         {
             currentHealth = 0;
             Debug.Log("GAME OVER!");
+
+            gameEndManager.GameOver();
         }
     }
 }

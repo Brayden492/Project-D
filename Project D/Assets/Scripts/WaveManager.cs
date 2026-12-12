@@ -33,6 +33,8 @@ public class WaveManager : MonoBehaviour
     private int enemiesRemaining = 0;
     private bool waveActive = false;
 
+    public GameEndManager gameEndManager;
+
     void Start()
     {
         UpdateWaveText();
@@ -84,7 +86,12 @@ public class WaveManager : MonoBehaviour
 
     public void EnemyRemoved()
     {
+        if (!waveActive)
+            return;
+
         enemiesRemaining--;
+
+        Debug.Log("Enemies Remaining: " + enemiesRemaining);
 
         if (enemiesRemaining <= 0)
         {
@@ -101,6 +108,13 @@ public class WaveManager : MonoBehaviour
         currencyManager.AddMoney(waveReward);
 
         UpdateWaveText();
+
+        if (currentWave >= waves.Length)
+        {
+            gameEndManager.Victory();
+            return;
+        }
+
         startWaveButton.gameObject.SetActive(true);
     }
 

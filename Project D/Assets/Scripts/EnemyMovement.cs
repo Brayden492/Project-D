@@ -51,11 +51,7 @@ public class EnemyMovement : MonoBehaviour
 
             if (currentWaypoint >= waypoints.Length)
             {
-                baseHealth.TakeDamage(enemyStats.baseDamage);
-
-                waveManager.EnemyRemoved();
-
-                Destroy(gameObject);
+                enemyStats.ReachBase(baseHealth);
             }
         }
     }

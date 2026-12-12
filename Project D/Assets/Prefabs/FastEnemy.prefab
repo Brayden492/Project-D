@@ -260,9 +260,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a788944a84a5eb45a544228979cbb87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  maxHealth: 100
-  moveSpeed: 10
-  baseDamage: 10
-  moneyReward: 10
+  maxHealth: 60
+  moveSpeed: 5
+  baseDamage: 3
+  moneyReward: 15
   currencyManager: {fileID: 0}
   waveManager: {fileID: 0}

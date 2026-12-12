@@ -8,6 +8,7 @@ public class EnemyStats : MonoBehaviour
     public int moneyReward = 10;
 
     private float currentHealth;
+    private bool hasBeenRemoved = false;
 
     public CurrencyManager currencyManager;
     public WaveManager waveManager;
@@ -19,6 +20,9 @@ public class EnemyStats : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (hasBeenRemoved)
+            return;
+
         currentHealth -= damage;
 
         if (currentHealth <= 0)
@@ -29,7 +33,25 @@ public class EnemyStats : MonoBehaviour
 
     void Die()
     {
+        if (hasBeenRemoved)
+            return;
+
+        hasBeenRemoved = true;
+
         currencyManager.AddMoney(moneyReward);
+        waveManager.EnemyRemoved();
+
+        Destroy(gameObject);
+    }
+
+    public void ReachBase(BaseHealth baseHealth)
+    {
+        if (hasBeenRemoved)
+            return;
+
+        hasBeenRemoved = true;
+
+        baseHealth.TakeDamage(baseDamage);
         waveManager.EnemyRemoved();
 
         Destroy(gameObject);
