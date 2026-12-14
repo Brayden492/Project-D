@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Stores the damage and range and cooldown and upgrade cost for each tower level
 [System.Serializable]
 public class TowerLevelStats
 {
@@ -19,11 +20,13 @@ public class TowerStats : MonoBehaviour
 
     private TowerAttack towerAttack;
 
+    // Returns the stats for the towers current level
     public TowerLevelStats GetCurrentStats()
     {
         return levels[currentLevel - 1];
     }
 
+    // Returns the stats for the next level if an upgrade is available
     public TowerLevelStats GetNextLevelStats()
     {
         if (!CanUpgrade())
@@ -43,11 +46,13 @@ public class TowerStats : MonoBehaviour
         return currentLevel;
     }
 
+    // Checks whether the tower can be upgraded further
     public bool CanUpgrade()
     {
         return currentLevel < levels.Length;
     }
 
+    // Gets the cost of upgrading to the next level
     public int GetUpgradeCost()
     {
         if (!CanUpgrade())
@@ -56,6 +61,7 @@ public class TowerStats : MonoBehaviour
         return levels[currentLevel].upgradeCost;
     }
 
+    // Increases the towers level and applies its new stats
     public void Upgrade()
     {
         if (!CanUpgrade())
@@ -65,6 +71,7 @@ public class TowerStats : MonoBehaviour
         ApplyLevelStats();
     }
 
+    // Transfers the current levels stats to the towers attack system
     void ApplyLevelStats()
     {
         TowerLevelStats stats = levels[currentLevel - 1];

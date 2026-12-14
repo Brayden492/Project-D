@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Manages victory and game over and returning to gameplay or the main menu
 public class GameEndManager : MonoBehaviour
 {
     public GameObject victoryPanel;
@@ -8,6 +9,7 @@ public class GameEndManager : MonoBehaviour
 
     private bool gameEnded = false;
 
+    // Prevents multiple end game triggers and displays the victory screen
     public void Victory()
     {
         if (gameEnded)
@@ -18,6 +20,7 @@ public class GameEndManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    // Prevents multiple end game triggers and displays the game over screen
     public void GameOver()
     {
         if (gameEnded)
@@ -28,6 +31,7 @@ public class GameEndManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    // Reloads the current scene and restores normal game speed
     public void RestartGame()
     {
         Time.timeScale = 1f;
@@ -37,6 +41,7 @@ public class GameEndManager : MonoBehaviour
         );
     }
 
+    // Returns the player to the main menu and restores normal game speed
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;

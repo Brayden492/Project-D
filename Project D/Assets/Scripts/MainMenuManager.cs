@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
+// Handles the main menu buttons including opening credits starting the game and quitting
+
 public class MainMenuManager : MonoBehaviour
 {
     public GameObject creditsPanel;

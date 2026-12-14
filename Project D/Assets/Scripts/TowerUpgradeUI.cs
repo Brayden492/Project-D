@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Handles the tower upgrade menu and displays tower stats and upgrade options
 public class TowerUpgradeUI : MonoBehaviour
 {
     public GameObject upgradePanel;
@@ -19,6 +20,7 @@ public class TowerUpgradeUI : MonoBehaviour
 
     private TowerStats selectedTower;
 
+    // Opens the upgrade panel for the tower the player selected
     public void SelectTower(TowerStats tower)
     {
         selectedTower = tower;
@@ -26,12 +28,14 @@ public class TowerUpgradeUI : MonoBehaviour
         UpdatePanel();
     }
 
+    // Closes the upgrade panel and clears the selected tower
     public void ClosePanel()
     {
         selectedTower = null;
         upgradePanel.SetActive(false);
     }
 
+    // Purchases an upgrade if the player has enough money
     public void UpgradeSelectedTower()
     {
         if (selectedTower == null || !selectedTower.CanUpgrade())
@@ -46,6 +50,7 @@ public class TowerUpgradeUI : MonoBehaviour
         }
     }
 
+    // Updates the panel with the selected towers current stats and next upgrade
     void UpdatePanel()
     {
         if (selectedTower == null)
@@ -82,7 +87,7 @@ public class TowerUpgradeUI : MonoBehaviour
         }
         else
         {
-            nextUpgradeText.text = "Maximum Level Reached!";
+            nextUpgradeText.text = "Maximum Level Reached";
             upgradeButton.gameObject.SetActive(false);
         }
     }

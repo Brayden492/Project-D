@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+// Handles tower placement and purchasing and selection and displaying tower ranges
 public class TowerPlacement : MonoBehaviour
 {
     public GameObject towerPrefab;
@@ -18,6 +19,7 @@ public class TowerPlacement : MonoBehaviour
     public int maxTowers = 15;
     private int towersPlaced = 0;
 
+    // Handles player input for placing and canceling and selecting towers
     void Update()
     {
         // Ignore clicks on UI elements
@@ -51,6 +53,7 @@ public class TowerPlacement : MonoBehaviour
         }
     }
 
+    // Creates a preview of the selected tower before placement
     public void SelectTower(GameObject selectedTower)
     {
         if (previewObject != null)
@@ -85,6 +88,7 @@ public class TowerPlacement : MonoBehaviour
         previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
     }
 
+    // Moves the preview with the mouse and checks whether placement is allowed
     void UpdatePreview()
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -103,6 +107,7 @@ public class TowerPlacement : MonoBehaviour
         }
     }
 
+    // Changes the preview color to indicate whether placement is valid
     void UpdatePreviewColor(bool valid)
     {
         Color previewColor = valid
@@ -122,12 +127,13 @@ public class TowerPlacement : MonoBehaviour
         }
     }
 
+    // Checks the tower limit and purchase cost before placing the tower
     void PlaceTower()
     {
 
         if (towersPlaced >= maxTowers)
         {
-            Debug.Log("Maximum tower limit reached!");
+            Debug.Log("Maximum tower limit reached");
             CancelPlacement();
             return;
         }
@@ -136,7 +142,7 @@ public class TowerPlacement : MonoBehaviour
 
         if (towerStats == null)
         {
-            Debug.LogError("Tower prefab is missing TowerStats!");
+            Debug.LogError("Tower prefab is missing TowerStats");
             return;
         }
 
@@ -149,10 +155,11 @@ public class TowerPlacement : MonoBehaviour
         }
         else
         {
-            Debug.Log("Not enough money!");
+            Debug.Log("Not enough money");
         }
     }
 
+    // Cancels tower placement and removes the preview object
     void CancelPlacement()
     {
         isPlacingTower = false;
@@ -161,6 +168,7 @@ public class TowerPlacement : MonoBehaviour
             Destroy(previewObject);
     }
 
+    // Finds and selects an existing tower so its upgrade panel and range appear
     void SelectPlacedTower()
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -188,6 +196,7 @@ public class TowerPlacement : MonoBehaviour
         DeselectTower();
     }
 
+    // Hides the selected towers range and closes its upgrade panel
     void DeselectTower()
     {
         if (selectedRangeIndicator != null)

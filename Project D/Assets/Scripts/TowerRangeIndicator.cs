@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Displays a visual circle around a tower to show its attack range
 public class TowerRangeIndicator : MonoBehaviour
 {
     public GameObject rangeIndicatorPrefab;
@@ -18,12 +19,14 @@ public class TowerRangeIndicator : MonoBehaviour
         rangeIndicator.SetActive(false);
     }
 
+    // Shows the towers attack range and updates its size
     public void ShowRange()
     {
         UpdateRange();
         rangeIndicator.SetActive(true);
     }
 
+    // Hides the attack range indicator
     public void HideRange()
     {
         rangeIndicator.SetActive(false);
@@ -37,6 +40,7 @@ public class TowerRangeIndicator : MonoBehaviour
         }
     }
 
+    // Keeps the indicators diameter matched to the towers current attack range
     void UpdateRange()
     {
         float diameter = towerAttack.attackRange * 2f;

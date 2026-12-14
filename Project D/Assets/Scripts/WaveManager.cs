@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
+// Defines an enemy type and how many of that enemy should spawn
 [System.Serializable]
 public class EnemySpawnEntry
 {
@@ -10,12 +11,14 @@ public class EnemySpawnEntry
     public int enemyCount;
 }
 
+// Stores all enemy entries for a single wave
 [System.Serializable]
 public class WaveDefinition
 {
     public EnemySpawnEntry[] enemies;
 }
 
+// Controls wave progression and enemy spawning and wave rewards
 public class WaveManager : MonoBehaviour
 {
     public EnemySpawner enemySpawner;
@@ -35,12 +38,14 @@ public class WaveManager : MonoBehaviour
 
     public GameEndManager gameEndManager;
 
+    // Initializes the wave display and makes the start button available
     void Start()
     {
         UpdateWaveText();
         startWaveButton.gameObject.SetActive(true);
     }
 
+    // Starts the next wave and counts how many enemies need to be defeated
     public void StartWave()
     {
         if (waveActive)
@@ -48,7 +53,7 @@ public class WaveManager : MonoBehaviour
 
         if (currentWave >= waves.Length)
         {
-            Debug.Log("All configured waves completed!");
+            Debug.Log("All configured waves completed");
             startWaveButton.gameObject.SetActive(false);
             return;
         }
@@ -71,6 +76,7 @@ public class WaveManager : MonoBehaviour
         StartCoroutine(SpawnWave());
     }
 
+    // Spawns each enemy in the wave with a delay between spawns
     IEnumerator SpawnWave()
     {
         foreach (EnemySpawnEntry entry in waves[currentWave - 1].enemies)
@@ -84,6 +90,7 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    // Tracks defeated enemies and checks whether the wave is finished
     public void EnemyRemoved()
     {
         if (!waveActive)
@@ -99,11 +106,12 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    // Rewards the player and either starts the next wave or ends the game
     void CompleteWave()
     {
         waveActive = false;
 
-        Debug.Log("Wave " + currentWave + " Complete!");
+        Debug.Log("Wave " + currentWave + " Complete");
 
         currencyManager.AddMoney(waveReward);
 
@@ -118,6 +126,7 @@ public class WaveManager : MonoBehaviour
         startWaveButton.gameObject.SetActive(true);
     }
 
+    // Updates the displayed wave number or completion message
     void UpdateWaveText()
     {
         if (waveActive)
@@ -125,6 +134,6 @@ public class WaveManager : MonoBehaviour
         else if (currentWave == 0)
             waveText.text = "Next Wave: 1";
         else
-            waveText.text = "Wave " + currentWave + " Complete!";
+            waveText.text = "Wave " + currentWave + " Complete";
     }
 }

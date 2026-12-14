@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Controls enemy movement along the path and handles reaching the base
 public class EnemyMovement : MonoBehaviour
 {
     public Transform[] waypoints;
@@ -17,6 +18,7 @@ public class EnemyMovement : MonoBehaviour
         waveManager = enemyStats.waveManager;
     }
 
+    // Assigns the path the enemy will follow
     public void SetWaypoints(Transform[] newWaypoints)
     {
         waypoints = newWaypoints;

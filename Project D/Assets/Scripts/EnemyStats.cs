@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Stores enemy stats and handles damage and death and rewards and reaching the base
 public class EnemyStats : MonoBehaviour
 {
     public float maxHealth = 100f;
@@ -13,11 +14,13 @@ public class EnemyStats : MonoBehaviour
     public CurrencyManager currencyManager;
     public WaveManager waveManager;
 
+    // Sets the enemys health to its maximum when it spawns
     void Start()
     {
         currentHealth = maxHealth;
     }
 
+    // Applies damage and removes the enemy when its health reaches zero
     public void TakeDamage(float damage)
     {
         if (hasBeenRemoved)
@@ -31,6 +34,7 @@ public class EnemyStats : MonoBehaviour
         }
     }
 
+    // Rewards the player and notifies the wave manager when an enemy dies
     void Die()
     {
         if (hasBeenRemoved)
@@ -44,6 +48,7 @@ public class EnemyStats : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // Damages the base and notifies the wave manager when an enemy reaches it
     public void ReachBase(BaseHealth baseHealth)
     {
         if (hasBeenRemoved)
@@ -57,11 +62,11 @@ public class EnemyStats : MonoBehaviour
         Destroy(gameObject);
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            TakeDamage(100);
-        }
-    }
+    //void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.K))
+    //    {
+    //        TakeDamage(100);
+    //    }
+    //}
 }

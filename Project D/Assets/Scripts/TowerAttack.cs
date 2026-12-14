@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Handles tower targeting and rotation and attacking and playing attack effects
 public class TowerAttack : MonoBehaviour
 {
     public float attackRange = 5f;
@@ -8,6 +9,9 @@ public class TowerAttack : MonoBehaviour
 
     private Transform target;
     private float attackTimer = 0f;
+
+    public ParticleSystem muzzleFlash;
+    public AudioSource gunshotAudio;
 
     void Update()
     {
@@ -27,6 +31,7 @@ public class TowerAttack : MonoBehaviour
         }
     }
 
+    // Finds the closest enemy currently within the towers attack range
     void FindTarget()
     {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
@@ -50,6 +55,7 @@ public class TowerAttack : MonoBehaviour
         }
     }
 
+    // Rotates the tower to face its current target
     void RotateTowardsTarget()
     {
         Vector3 direction = target.position - transform.position;
@@ -67,8 +73,17 @@ public class TowerAttack : MonoBehaviour
         }
     }
 
+    // Attacks the target and plays visual and sound effects and applies damage
     void Attack()
     {
+        if (muzzleFlash != null)
+            muzzleFlash.Play();
+
+        if (gunshotAudio != null)
+        {
+            gunshotAudio.Play();
+        }
+
         EnemyStats enemyStats = target.GetComponent<EnemyStats>();
 
         if (enemyStats != null)
